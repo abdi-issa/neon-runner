@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.5D Adventure Runner</title>
+</head>
+
+<body>
+  <div id="app">
+    <div id="ui-layer">
+      <div id="hud-layer">
+        <div id="bars-container">
+          <div class="hud-bar-container">
+            <div class="hud-label">HP</div>
+            <div class="hud-bar-bg">
+              <div id="health-bar" class="hud-bar-fill" style="height: 100%;"></div>
+            </div>
+          </div>
+          <div class="hud-bar-container">
+            <div class="hud-label">WPN</div>
+            <div class="hud-bar-bg">
+              <div id="weapon-bar" class="hud-bar-fill" style="height: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="lives-display">
+          Lives: <span id="lives-count">3</span>
+        </div>
+      </div>
+
+      <div id="score-container">
+        <div id="score-display">Score: 0</div>
+        <div id="high-score-display">High Score: 0</div>
+        <div id="combo-display"></div>
+        <div id="power-up-display"></div>
+      </div>
+    </div>
+
+    <div id="start-screen">
+      <h1 id="game-title">NEON RUNNER</h1>
+      <button id="start-btn">START GAME</button>
+      <button id="shop-btn">SHOP</button>
+      <button id="leaderboard-btn">LEADERBOARD</button>
+    </div>
+
+    <div id="game-over-screen">
+      <h1>GAME OVER</h1>
+      <p id="final-score" style="color: white; font-size: 1.5rem; margin-bottom: 20px;">Score: 0</p>
+      <button id="restart-btn">TRY AGAIN</button>
+    </div>
+
+    <div id="pause-menu" class="hidden">
+      <h1>PAUSED</h1>
+      <button id="resume-btn">Resume</button>
+      <button id="settings-btn">Settings</button>
+    </div>
+
+    <div id="settings-menu" class="hidden">
+      <h1>SETTINGS</h1>
+      <div class="setting-item">
+        <label>Music Volume</label>
+        <input type="range" id="music-volume" min="0" max="1" step="0.1" value="0.5">
+      </div>
+      <div class="setting-item">
+        <label>SFX Volume</label>
+        <input type="range" id="sfx-volume" min="0" max="1" step="0.1" value="0.5">
+      </div>
+      <div class="setting-item">
+        <label>Bloom Effect</label>
+        <input type="checkbox" id="bloom-toggle" checked>
+      </div>
+      <button id="close-settings-btn">Back</button>
+    </div>
+
+    <div id="shop-menu" class="hidden">
+      <h1>SHOP</h1>
+      <div id="coin-balance">Coins: 0</div>
+      <div class="shop-item">
+        <div class="shop-info">
+          <h3>Shield Duration</h3>
+          <p>Increase shield time by 2s</p>
+        </div>
+        <button id="buy-shield-upgrade" class="buy-btn">50 Coins</button>
+      </div>
+      <div class="shop-item">
+        <div class="shop-info">
+          <h3>Magnet Range</h3>
+          <p>Increase magnet range</p>
+        </div>
+        <button id="buy-magnet-upgrade" class="buy-btn">50 Coins</button>
+      </div>
+      <button id="close-shop-btn">Back</button>
+    </div>
+
+    <div id="leaderboard-menu" class="hidden">
+      <h1>LEADERBOARD</h1>
+      <ul id="leaderboard-list">
+        <!-- Scores will be injected here -->
+      </ul>
+      <button id="close-leaderboard-btn">Back</button>
+    </div>
+
+    <div id="tutorial-overlay">
+      <div class="key-hint">
+        <span class="key">SPACE</span> / <span class="key">↑</span> to JUMP
+      </div>
+      <div class="key-hint">
+        <span class="key">↓</span> to SLIDE
+      </div>
+      <div class="key-hint">
+        <span class="key">P</span> to PAUSE
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
